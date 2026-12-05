@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Формирователь угроз и рейтинг мер защиты</title>
+<link rel="stylesheet" href="assets/css/styles.css"></head><body>
+<header><div class="logo">Щит</div><div><b>Формирователь угроз безопасности информации</b><small>Данные: банк данных угроз ФСТЭК России (БДУ) · <span id="cnt"></span> угроз</small></div><button class="tl" id="th" type="button">Тема</button></header>
+<main>
+<aside>
+<div class="card"><h2><span class="st">1</span>Негативные последствия</h2><p class="hint">Что недопустимо для вашей системы</p><div class="chips" id="f1"></div></div>
+<div class="card"><h2><span class="st">2</span>Объекты воздействия</h2><p class="hint">Укрупнённые категории</p><div class="chips" id="f2"></div></div>
+<div class="card"><h2><span class="st">3</span>Компоненты объектов</h2><p class="hint">Уточнение по выбранным категориям</p><div class="chips sc" id="f3"></div></div>
+<div class="card"><h2><span class="st">4</span>Уровень нарушителя</h2><p class="hint">Потенциал нарушителя; повторный клик снимает выбор</p><div class="chips" id="f4"></div>
+<button class="btn g" id="rs" type="button">Сбросить выбор</button></div>
+</aside>
+<section>
+<div class="kpis"><div class="kpi"><b id="k1">0</b><span>угроз подходит под сценарий</span></div><div class="kpi"><b id="k2">0</b><span>максимальный вес угрозы</span></div><div class="kpi"><b id="k3">0</b><span>угроз с наивысшим весом</span></div></div>
+<div class="card"><h2>Приоритет угроз</h2><p class="hint">Вес = число совпавших выбранных пунктов. Чем длиннее полоса, тем чаще угроза пересекается с вашим выбором · топ-15</p><div id="ch"></div></div>
+<div class="card"><h2>Рейтинг мер защиты</h2>
+<p class="hint">Меры связаны с угрозами по содержанию описаний БДУ. Оценка релевантности — предварительная экспертная оценка применимости, а не подтверждение фактической эффективности внедрения.</p>
+<div class="measure-toolbar">
+<label for="mSort">Сортировка:</label><select id="mSort"><option value="score">По рейтингу</option><option value="coverage">По числу связанных угроз</option><option value="name">По названию</option></select>
+<label for="mFilter">Область:</label><select id="mFilter"><option value="">Все области</option></select>
+</div><div id="measureSummary" class="hint"></div><div id="measureList" class="measure-grid"></div>
+<div class="measure-note">Рейтинг формируется из вашей оценки меры (1–5) и количества/силы связей с угрозами, попавшими в текущую выборку. Изменённые оценки сохраняются в браузере на этом устройстве. Перед применением меры необходимо проверить её соответствие архитектуре и требованиям организации.</div>
+</div>
+<div class="card"><h2>Перечень угроз</h2><input type="search" id="q" placeholder="Поиск по названию или номеру УБИ…" aria-label="Поиск"><div id="ls"></div><button class="btn g" id="mo" type="button" hidden>Показать ещё</button></div>
+</section></main>
+<div id="dlg" hidden role="dialog" aria-modal="true"><div class="box"><div id="dc"></div><button class="btn g" id="dx" type="button">Закрыть</button></div></div>
+<script src="assets/js/app.js" defer></script></body></html>
